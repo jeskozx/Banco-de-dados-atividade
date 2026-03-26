@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vagas Itapetininga & Região</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos do Modal (Formulário de Currículo) */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
+        .modal-content { background: white; width: 95%; max-width: 550px; margin: 40px auto; padding: 30px; border-radius: 12px; position: relative; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .close-btn { position: absolute; right: 20px; top: 15px; font-size: 28px; cursor: pointer; color: #718096; }
+        .form-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: #2d3748; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 15px; }
+        .btn-enviar { background: #3182ce; color: white; border: none; padding: 14px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 15px; font-size: 16px; transition: 0.3s; }
+        .btn-enviar:hover { background: #2b6cb0; }
+        
+        /* Ajuste de margem para as vagas */
+        .vagas-titulo { margin: 40px 0 20px; color: #2d3748; font-size: 24px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">Itape<span>Vagas</span></div>
+            <ul>
+                <li><a href="#" style="margin-right: 15px;">Início</a></li>
+                <li><button onclick="abrirModal()" class="btn-primary" style="border:none; cursor:pointer; font-size: 14px;">Criar Currículo</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Sua próxima oportunidade em Itapetininga está aqui.</h1>
+            <p>Conectando talentos às melhores empresas da região gratuitamente.</p>
+            <div class="search-box">
+                <input type="text" placeholder="Cargo ou palavra-chave">
+                <select>
+                    <option>Itapetininga</option>
+                    <option>Tatuí</option>
+                    <option>Sorocaba</option>
+                    <option>Angatuba</option>
+                </select>
+                <button>Buscar Vagas</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <h2 class="vagas-titulo">Vagas Recentes na Região</h2>
+        
+        <div class="job-list">
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Vendedor Lojista</h3>
+                    <span class="company">Comércio Central - Itapetininga</span>
+                    <span class="tags">CLT • Presencial</span>
+                </div>
+                <div class="job-action">
+                    <button class="btn-secondary">Ver Detalhes</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Operador de Produção</h3>
+                    <span class="company">Indústria Têxtil - Tatuí</span>
+                    <span class="tags">CLT • Turnos</span>
+                </div>
+                <div class="job-action">
+                    <button class="btn-secondary">Ver Detalhes</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modalCurriculo" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharModal()">&times;</span>
+            <h2 style="margin-bottom: 10px; color: #1a365d;">Cadastrar Currículo</h2>
+            <p style="color: #718096; margin-bottom: 25px; font-size: 14px;">Preencha os campos para ficar visível para as empresas.</p>
+            
+            <form>
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" placeholder="Ex: Maria Oliveira">
+                </div>
+                <div class="form-group">
+                    <label>E-mail de Contato</label>
+                    <input type="email" placeholder="email@exemplo.com">
+                </div>
+                <div class="form-group">
+                    <label>Cidade de Residência</label>
+                    <select>
+                        <option>Itapetininga</option>
+                        <option>Tatuí</option>
+                        <option>Sarapuí</option>
+                        <option>São Miguel Arcanjo</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Resumo de Experiências</label>
+                    <textarea rows="4" placeholder="Fale brevemente sobre seus últimos trabalhos..."></textarea>
+                </div>
+                <button type="button" class="btn-enviar" onclick="sucesso()">Salvar Currículo</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function abrirModal() { document.getElementById('modalCurriculo').style.display = 'block'; }
+        function fecharModal() { document.getElementById('modalCurriculo').style.display = 'none'; }
+        
+        function sucesso() {
+            alert('Parabéns! Seu currículo foi salvo e está visível para as empresas de Itapetininga.');
+            fecharModal();
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById('modalCurriculo');
+            if (event.target == modal) { fecharModal(); }
+        }
+    </script>
+</body>
+</html>
